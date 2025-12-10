@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VR Summer Hut Scene</title>
+  <meta name="description" content="A simple A-Frame VR webpage: summer hut, table with 2 cups, Milo tin, Milk tin, and 2 chairs facing each other.">
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  <style>html,body{height:100%;margin:0;} .label {font-family: Arial, Helvetica, sans-serif;}</style>
+</head>
+<body>
+  <a-scene background="color: #87CEEB">
+
+    <!-- CAMERA / CONTROLS -->
+    <a-entity id="cameraRig" position="0 1.6 5">
+      <a-entity camera look-controls wasd-controls position="0 0 0"></a-entity>
+    </a-entity>
+
+    <!-- LIGHTING -->
+    <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+    <a-entity light="type: directional; intensity: 0.8" position="0 10 5"></a-entity>
+
+    <!-- GROUND -->
+    <a-plane rotation="-90 0 0" width="40" height="40" color="#7CFC00"></a-plane>
+
+    <!-- PATH / PORCH AREA -->
+    <a-box position="0 0.01 0" depth="6" width="8" height="0.02" color="#EDE0C8"></a-box>
+
+    <!-- SIMPLE SUMMER HUT (Improved): low open hut with visible roof and realistic proportions -->
+
+    <!-- Floor platform -->
+    <a-box position="0 0.05 0.75" width="6" depth="3" height="0.1" color="#D2B48C"></a-box>
+
+    <!-- Support poles -->
+    <a-cylinder position="-2 0.65 0" radius="0.06" height="5.0" color="#8B5A2B"></a-cylinder>
+    <a-cylinder position="1.5 0.65 0" radius="0.06" height="5.0" color="#8B5A2B"></a-cylinder>
+    <a-cylinder position="-2 0.65 1.5" radius="0.06" height="5.0" color="#8B5A2B"></a-cylinder>
+    <a-cylinder position="1.5 0.65 1.5" radius="0.06" height="5.0" color="#8B5A2B"></a-cylinder>
+
+    <!-- Improved thatched roof: wide and visible -->
+    <a-cone position="0 3.8 0.6" radius-bottom="2.6" radius-top="0" height="1.6" color="#C9A66B"></a-cone>
+    <a-cone position="0 3.8 0.5" radius-bottom="2.3" radius-top="0" height="1.4" color="#B89258" opacity="0.9"></a-cone>
+
+    <!-- TABLE -->
+    <a-cylinder position="-0.2 1 0.8" radius="0.8" height="0.05" rotation="0 0 0" color="#8B5A2B"></a-cylinder>
+    <!-- table leg -->
+    <a-cylinder position="-0.25 0.3 0.8" radius="0.2" height="1.4" color="#8B5A2B"></a-cylinder>
+    
+            
+            <a-cylinder position="-0.4 1.3 0.8" radius="0.2" height="0.5" rotation="0 0 0" color="green">
+            <a-text value="Milo" color="#ffebcd" position="-0.2 0.1 0.2" rotation="0 0 0" width="4.3"></a-text>
+             </a-cylinder>
+             <a-text value="Milk" color="#cab391" position="0 1.4 0.8" rotation="0 0 0" width="5.2"></a-text>
+             <a-cylinder position="0.2 1.3 0.6" radius="0.2" height="0.5" rotation="0 0 0" color="yellow">
+             <a-text ></a-text>
+             </a-cylinder>
+    
+ 
+        <a-entity position="0.7 1.2 -3" color="#ec0000"> 
+            <a-cylinder 
+                radius="0.12" 
+                height="0.3" 
+                position="-1.5 0 4"
+                    open-ended=true
+                    side=double    
+                    
+                
+                striped-material="color1: #ec0000; color2: #2196F3; stripeCount: 12;"
+                
+            ></a-cylinder>
+            
+            <a-torus
+                radius="0.04"
+                radius-tubular="0.03"
+                segments-radial="16"
+                segments-tubular="41"
+                rotation="0 90 90" 
+                position="-1.6 0 4"
+                color="#CCCCCC"
+                
+            ></a-torus>
+        </a-entity>
+
+        
+        <a-entity position="0.3 1 1.1"> 
+            
+            <a-cylinder 
+                radius="0.11" 
+                height="0.26" 
+                position="0 0.205 0"
+                color="#ffffff"
+                open-ended=true  
+                side=double    
+                
+            ></a-cylinder>
+            <a-torus
+                radius="0.03"
+                radius-tubular="0.03"
+                segments-radial="16"
+                segments-tubular="26"
+                rotation="0 90 90" 
+                position="0.12 0.2 0"
+                color="#CCCCCC"
+                
+            ></a-torus>
+        </a-entity>
+        
+
+        <a-entity position="0.8 0.3 0.8" rotation="0 92 0">
+            <a-box id="chair-seat"
+                width="0.7" 
+                height="0.05" 
+                depth="0.7" 
+                position="0 0.45 0" 
+                color="#003888" 
+                
+            ></a-box>
+
+            <a-box id="chair-back"
+                width="0.7" 
+               height="0.9" 
+                depth="0.05" 
+                position="0 0.9 0.325" 
+                color="#003888" 
+                
+            ></a-box>
+
+            <a-box class="chair-leg"
+                width="0.08" 
+                height="0.5" 
+                depth="0.08" 
+                position="-0.27 0.2 -0.27" 
+                color="#003888"
+                
+            ></a-box>
+
+            <a-box class="chair-leg"
+                width="0.08" 
+                height="0.5" 
+                depth="0.08" 
+                position="0.27 0.2 -0.27" 
+                color="#003888"
+                
+            ></a-box>
+            
+            <a-box class="chair-leg"
+                width="0.08" 
+                height="0.5" 
+                depth="0.08" 
+                position="0.27 0.2 0.27" 
+                color="#003888"
+                
+            ></a-box>
+            
+            <a-box class="chair-leg"
+                width="0.08" 
+                height="0.5" 
+                depth="0.08" 
+                position="-0.27 0.2 0.27" 
+                color="#003888"
+                
+            ></a-box>
+        </a-entity>
+        
+        <a-entity position="-1.3 0.3 0.9" rotation="0 -90 0">
+            <a-box id="second-chair-seat"
+                width="0.7" 
+                height="0.05" 
+                depth="0.7" 
+                position="0 0.45 0" 
+                color="#003888" 
+                
+            ></a-box>
+
+            <a-box id="second-chair-back"
+                width="0.7" 
+               height="0.9" 
+                depth="0.05" 
+                position="0 0.9 0.325" 
+                color="#003888"
+                
+            ></a-box>
+
+            <a-box class="second-chair-leg"
+                width="0.08" 
+                height="0.9" 
+                depth="0.08" 
+                position="-0.27 0.01 -0.27" 
+                color="#003888"
+                
+            ></a-box>
+
+            <a-box class="second-chair-leg"
+                width="0.08" 
+                height="0.9" 
+                depth="0.08" 
+                position="0.27 0.01 -0.27" 
+                color="#003888"
+                
+            ></a-box>
+            
+            <a-box class="second-chair-leg"
+                width="0.08" 
+                height="0.9" 
+                depth="0.08" 
+                position="0.27 0.01 0.27" 
+                color="#003888"
+                
+            ></a-box>
+            
+            <a-box class="second-chair-leg"
+                width="0.08" 
+                height="0.9" 
+                depth="0.08" 
+                position="-0.27 0.01 0.27" 
+                color="#003888"
+        
+            ></a-box>
+        </a-entity>
+
+        
+
+        <a-plane 
+            rotation="-90 0 0" 
+            width="" 
+            height="" 
+            color="#334133" 
+            
+        ></a-plane>
+        
+        <a-light type="directional" position="1 2 4" color="#716161"></a-light>
+        <a-camera position="0 1.6 0"></a-camera>
+        
+   
+
+  </a-scene>
+</body>
+</html>
